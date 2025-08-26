@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Order - Chez Amour</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mukta', 'Georgia', serif;
+            background: #f8f8f8; /* Light gray background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .restaurant-name {
+            font-size: 3.5rem;
+            color: #3498db; /* A professional blue */
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #777;
+            font-size: 1.4rem;
+        }
+
+        /* Cart Styles */
+        .cart {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cart-title {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .cart-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item strong {
+            font-size: 1.2rem;
+        }
+
+        .cart-item small {
+            color: #777;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 2rem 0;
+        }
+
+        /* Message to Chef */
+        #chef-message {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            resize: vertical;
+        }
+
+        /* Submit Order Button Styles */
+        .submit-order {
+            background: #2ecc71; /* A different professional green */
+            color: white;
+            border: none;
+            padding: 1.1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .submit-order:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .submit-order:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Menu Link Styles */
+        .menu-link {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #3498db;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .menu-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5); /* Semi-transparent background */
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="restaurant-name">MAYALU'S Kitchen</h1>
+        <p class="tagline">Where Flavors Meet Romance</p>
+    </div>
+
+    <div class="cart">
+        <h3 class="cart-title">Hello mayalu, here's Your Order</h3>
+        <div id="cart-items">
+            <div class="cart-empty">Your selections will appear here...</div>
+        </div>
+
+        <textarea id="chef-message" placeholder="Send a message to your wonderful chef" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 6px; resize: vertical;" required></textarea>
+
+        <div style="margin-bottom: 1rem;">
+            <label for="order-name">Who's Ordering?</label>
+            <input type="text" id="order-name" placeholder="Your Name" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <label for="order-date">When is the Order For?</label>
+            <input type="datetime-local" id="order-date" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;" required>
+        </div>
+
+        <div id="payment-options" style="margin-bottom: 1rem;">
+            <input type="radio" id="pay-card" name="payment" value="card" checked onchange="toggleCardDetails()">
+            <label for="pay-card">Pay with Card (i will deduct the total amount from your card)</label><br>
+            <div id="card-details" style="display: block; margin-left: 20px;">
+                <input type="text" id="card-number" placeholder="Card Number" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <input type="text" id="expiry-date" placeholder="Expiry Date (MM/YY)" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                <input type="text" id="cvv" placeholder="CVV" style="width: 100%; padding: 0.5rem; margin-bottom: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            <input type="radio" id="pay-kisses" name="payment" value="kisses" onchange="toggleCardDetails()">
+            <label for="pay-kisses">Pay with Kisses 💋</label>
+        </div>
+
+        <button class="submit-order" onclick="submitOrder()" disabled id="submit-btn">
+            Send Order to Your Chef 👨‍🍳
+        </button>
+
+        <a href="index.html" class="menu-link">Continue Ordering</a>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <p id="modalMessage"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Initialize EmailJS
+        emailjs.init("N56vPz4KbnhoFaGOe");
+
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const submitBtn = document.getElementById('submit-btn');
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty">Your selections will appear here...</div>';
+                submitBtn.disabled = true;
+            } else {
+                cartItemsDiv.innerHTML = cart.map(item => {
+                    const priceValue = parseFloat(item.price); // Extract only the numeric value
+                    totalPrice += priceValue;
+                    const kisses = Math.round(priceValue * 3);
+                    return `<div class="cart-item">
+                        <strong>${item.name}</strong>
+                        <small>$${priceValue.toFixed(2)}  (${kisses} Kisses 💋)</small>
+                    </div>`;
+                }).join('');
+                submitBtn.disabled = false;
+            }
+
+            const totalKisses = Math.round(totalPrice * 3);
+            cartItemsDiv.innerHTML += `<div class="cart-item" style="border-top: 1px solid #eee;">
+                <strong>Total:</strong>
+                <small>Total: $${totalPrice.toFixed(2)} or ${totalKisses} Kisses 💋</small>
+            </div>`;
+        }
+
+        function submitOrder() {
+            if (cart.length === 0) return;
+
+            const chefMessageInput = document.getElementById('chef-message');
+            const chefMessage = chefMessageInput.value.trim();
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            let cardNumber = '', expiryDate = '', cvv = '';
+
+            const orderName = document.getElementById('order-name').value.trim();
+            const orderDate = document.getElementById('order-date').value;
+
+            if (chefMessage === '') {
+                showModal('Please send a message to the chef before submitting your order.');
+                return;
+            }
+
+             if (orderName === '') {
+                showModal('Please enter who is ordering.');
+                return;
+            }
+
+             if (orderDate === '') {
+                showModal('Please enter when the order is for.');
+                return;
+            }
+
+            if (paymentMethod === 'card') {
+                cardNumber = document.getElementById('card-number').value.trim();
+                expiryDate = document.getElementById('expiry-date').value.trim();
+                cvv = document.getElementById('cvv').value.trim();
+
+                if (cardNumber === '' || expiryDate === '' || cvv === '') {
+                    showModal('Please fill in all card details.');
+                    return;
+                }
+
+                if (!/^\d{16}$/.test(cardNumber)) {
+                    showModal('Card number Invalid.');
+                    return;
+                }
+
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+                    showModal('Expiry date must be in MM/YY format.');
+                    return;
+                }
+
+                if (!/^\d{3}$/.test(cvv)) {
+                    showModal('CVV invalid.');
+                    return;
+                }
+            }
+
+            const timestamp = new Date().toLocaleString();
+
+            // Show loading state
+            const submitBtn = document.getElementById('submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending Order... 💕';
+            submitBtn.disabled = true;
+
+            // Create the order details for email
+            const orderDetails = cart.map((item, i) => `${i + 1}. ${item.name} (Payment: ${item.price})`).join('\n');
+
+            // Email template parameters
+            const templateParams = {
+                to_email: 'deewash2022@gmail.com',
+                from_name: 'Lunisha Dhakal 💕',
+                subject: '💕 New Dinner Order from Lunisha!',
+                timestamp: timestamp,
+                items_list: cart.map(item => item.name).join(', '),
+                payments_list: cart.map(item => item.price).join(', '),
+                total_items: cart.length,
+                order_details: orderDetails,
+                message: chefMessage, // Include chef message
+                payment_method: paymentMethod,
+                card_number: paymentMethod === 'card' ? cardNumber : '',
+                expiry_date: paymentMethod === 'card' ? expiryDate : '',
+                cvv: paymentMethod === 'card' ? cvv : '',
+                order_name: orderName,
+                order_date: orderDate
+            };
+
+            // Send email using EmailJS
+            emailjs.send('service_jrv6i8w', 'template_enochio', templateParams)
+                .then(function (response) {
+                    console.log('Order sent successfully!', response.status, response.text);
+                    showModal('Order sent successfully!');
+                    cart = [];
+                    localStorage.removeItem('cart');
+                    updateCartDisplay();
+                    chefMessageInput.value = '';
+                })
+                .catch(function (error) {
+                    console.error('EmailJS failed:', error);
+                    showModal('Failed to send order. Please try again later.');
+                })
+                .finally(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                });
+        }
+
+        // Modal functions
+        function showModal(message) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            const submitBtn = document.getElementById('submit-btn');
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="cart-empty">Your selections will appear here...</div>';
+                submitBtn.disabled = true;
+            } else {
+                cartItemsDiv.innerHTML = cart.map(item => {
+                    const priceValue = parseFloat(item.price); // Extract only the numeric value
+                    totalPrice += priceValue;
+                    const kisses = Math.round(priceValue * 3);
+                    return `<div class="cart-item">
+                        <strong>${item.name}</strong>
+                        <small>$${priceValue.toFixed(2)}  (${kisses} Kisses 💋)</small>
+                    </div>`;
+                }).join('');
+                submitBtn.disabled = false;
+            }
+
+            const totalKisses = Math.round(totalPrice * 3);
+            cartItemsDiv.innerHTML += `<div class="cart-item" style="border-top: 1px solid #eee;">
+                <strong>Total:</strong>
+                <small>Total: $${totalPrice.toFixed(2)} or ${totalKisses} Kisses 💋</small>
+            </div>`;
+        }
+
+        function toggleCardDetails() {
+            const cardDetailsDiv = document.getElementById('card-details');
+            const paymentOption = document.querySelector('input[name="payment"]:checked').value;
+            cardDetailsDiv.style.display = paymentOption === 'card' ? 'block' : 'none';
+        }
+
+        // Initial cart display update
+        updateCartDisplay();
+        toggleCardDetails();
+    </script>
+</body>
+</html>
+

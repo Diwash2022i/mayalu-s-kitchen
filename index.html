@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chez Amour - Your Personal Chef Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Mukta', 'Georgia', serif;
+            background: #f8f8f8; /* Light gray background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .restaurant-name {
+            font-size: 3.5rem;
+            color: #3498db; /* A professional blue */
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: #777;
+            font-size: 1.4rem;
+        }
+
+        .special-message {
+            background: #e74c3c; /* A vibrant red */
+            color: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .nepali-quote {
+            font-size: 1.3rem;
+            color: #8e44ad; /* A deep purple */
+            text-align: center;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        /* Container and Menu Section Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .menu-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            color: #2c3e50; /* Darker gray */
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        /* Menu Grid and Item Styles */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 1.75rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+        }
+
+        .item-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #333;
+        }
+
+        .item-description {
+            color: #555;
+            margin-bottom: 1.25rem;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #27ae60; /* A professional green */
+        }
+
+        /* Order Button Styles */
+        .order-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.75rem;
+            width: 100%;
+            font-weight: 500;
+        }
+
+        .order-button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Cart Link Styles */
+        .cart-link {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #3498db;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .cart-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5); /* Semi-transparent background */
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="restaurant-name">MAYALU'S Kitchen</h1>
+        <p class="tagline">Where Flavors Meet Romance</p>
+        <div class="special-message">
+            welcome to my digital kitchen mayalu, all made for you with love! ❤️
+        </div>
+        <p class="nepali-quote">"I decided to try something different, go ahead and order something" ❤️</p>
+    </div>
+
+    <div class="container">
+        <div class="menu-section">
+            <h2 class="section-title">🥗 Appetizers</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-item="Alu Chop" data-price="4.50">
+                    <img src="https://junifoods.com/wp-content/uploads/2022/09/Aloo-Chop.jpg" alt="Alu Chop" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Alu Chop</div>
+                    <div class="item-description">Spiced potato patties, coated in breadcrumbs and fried golden brown.</div>
+                    <div class="item-price">Price: $4.50 (14 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Crispy Pakora" data-price="5.00">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.NJ5Pc8_xTjTOOBWoK9WlrAHaHa?r=0&w=600&h=600&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Crispy Pakora" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Crispy Pakora</div>
+                    <div class="item-description">Assorted vegetables dipped in spiced batter and fried until crispy.</div>
+                    <div class="item-price">Price: $5.00 (15 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Mustang Aloo" data-price="6.00">
+                    <img src="https://images.slurrp.com/prodarticles/14bemguoogz.webp?impolicy=slurrp-20210601&width=1200&height=900&q=75" alt="Mustang Aloo" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Mustang Aloo</div>
+                    <div class="item-description">Potatoes prepared in a unique Mustang style with local spices.</div>
+                    <div class="item-price">Price: $6.00 (18 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Namkeen Pancake" data-price="5.50">
+                    <img src="https://i.pinimg.com/originals/bb/a9/1e/bba91e486ef3a7e67802b7ca4465bf23.jpg" alt="Namkeen Pancake" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Namkeen Pancake</div>
+                    <div class="item-description">Savory pancake made with lentils and spices, served with chutney.</div>
+                    <div class="item-price">Price: $5.50 (17 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Nutella Sadeko" data-price="7.00">
+                    <img src="https://www.cookwithkushi.com/wp-content/uploads/2024/03/soya_chuks_recipe-720x873.jpg" alt="Nutella Sadeko" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Nutella Sadeko (Soya Chunks)</div>
+                    <div class="item-description">Soya chunks marinated in Nepali spices and sautéed with 'Nutella' (Nepali term for soya chunks).</div>
+                    <div class="item-price">Price: $7.00 (21 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="section-title">🍝 Main Course</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-item="Dal Bhat" data-price="12.00">
+                    <img src="https://grrrltraveler.com/wp-content/uploads/2018/08/NEPALI-DAL-BHAT.jpg" alt="Dal Bhat" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">विशेष दाल भात | Special Dal Bhat</div>
+                    <div class="item-description">Traditional Nepali lentils and rice with ghee</div>
+                    <div class="item-price">Price: $12.00 (36 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Chowmein" data-price="10.00">
+                    <img src="https://i.pinimg.com/originals/22/d7/1a/22d71a06cf5771cb076e5df6ba1a92b9.jpg" alt="Chowmein" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Chowmein</div>
+                    <div class="item-description">Stir-fried noodles with vegetables and your choice of protein.</div>
+                    <div class="item-price">Price: $10.00 (30 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Thukpa" data-price="11.50">
+                    <img src="https://food.fnr.sndimg.com/content/dam/images/food/fullset/2020/08/20/0/FNM_100120-Thukpa-Chicken%20Noodle-Soup_s4x3.jpg.rend.hgtvcom.616.462.suffix/1597931268231.jpeg" alt="Bowl of Nepali Thukpa noodle soup with vibrant vegetables and fresh cilantro in a warm, inviting kitchen setting. The dish appears comforting and hearty, evoking a cozy and cheerful mood." onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Thukpa</div>
+                    <div class="item-description">Noodle soup with vegetables and meat, a hearty and warm dish.</div>
+                    <div class="item-price">Price: $11.50 (35 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                 <div class="menu-item" data-item="Chips Chilly" data-price="8.00">
+                    <img src="https://media1.agfg.com.au/images/listing/98045/gallery/zubas-cafe-juice-2.jpg" alt="Chips Chilly" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Chips Chilly</div>
+                    <div class="item-description">Crispy fried potatoes tossed in a spicy and tangy sauce.</div>
+                    <div class="item-price">Price: $8.00 (24 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Paneer Chilly" data-price="13.00">
+                    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/02/chilli-paneer-recipe.jpg" alt="Paneer Chilly" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Paneer Chilly</div>
+                    <div class="item-description">Cottage cheese cubes cooked in a spicy and flavorful sauce.</div>
+                    <div class="item-price">Price: $13.00 (39 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Maya Corn" data-price="9.50">
+                    <img src="https://i.pinimg.com/originals/ea/df/a2/eadfa29c1f1929f1a6fe6e2ca122b03c.jpg" alt="Maya Corn" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Maya Corn (Sweet Corn Stir Fry)</div>
+                    <div class="item-description">Sweet corn kernels stir-fried with butter and spices.</div>
+                    <div class="item-price">Price: $9.50 (29 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Mushroom Chilly" data-price="11.00">
+                    <img src="https://kingofspices.co.nz/wp-content/uploads/2024/02/Chilli-Mashroom.jpg" alt="Mushroom Chilly" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Mushroom Chilly</div>
+                    <div class="item-description">Mushrooms cooked in a spicy and flavorful sauce.</div>
+                    <div class="item-price">Price: $11.00 (33 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="section-title">🍰 Desserts</h2>
+            <div class="menu-grid">
+                <div class="menu-item" data-item="Juju Dhau" data-price="7.50">
+                    <img src="https://nepal8thwonder.com/wp-content/uploads/2020/05/Juju-Dhau-The-King-Yogurt-from-Bhaktapur-Nepal-1170x780.jpg" alt="Juju Dhau" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Juju Dhau</div>
+                    <div class="item-description">Sweetened yogurt from Bhaktapur, known for its creamy texture.</div>
+                    <div class="item-price">Price: $7.50 (23 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Gulab Jamun" data-price="8.50">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.B32bansRI7RS3yfbUSEBNwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gulab Jamun" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Gulab Jamun</div>
+                    <div class="item-description">Deep-fried milk balls soaked in rose-flavored syrup.</div>
+                    <div class="item-price">Price: $8.50 (26 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Pastry" data-price="6.50">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP._j1v_Kg31G4hqj67C6N-KQHaLH?r=0&w=600&h=900&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pastry" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Pastry</div>
+                    <div class="item-description">Flaky and buttery pastry filled with cream or fruit.</div>
+                    <div class="item-price">Price: $6.50 (20 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+                <div class="menu-item" data-item="Doughnuts" data-price="5.50">
+                    <img src="https://sugargeekshow.com/wp-content/uploads/2020/10/baked_donut_recipe_featured.jpg" alt="Doughnuts" onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                    <div class="item-name">Doughnuts</div>
+                    <div class="item-description">Soft and fluffy doughnuts with various toppings.</div>
+                    <div class="item-price">Price: $5.50 (17 Kisses 💋)</div>
+                    <button class="order-button" onclick="toggleItem(this)">Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="cart.html" class="cart-link">View Your Order 💝</a>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <p id="modalMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function toggleItem(button) {
+            const menuItem = button.parentElement;
+            const itemName = menuItem.getAttribute('data-item');
+            // Generate a random price between 5 and 15
+            const itemPrice = (Math.random() * (15 - 5) + 5).toFixed(2);
+            const itemCategory = menuItem.parentElement.parentElement.querySelector('.section-title').textContent.trim();
+
+            const mainCourseCount = cart.filter(item => item.category === '🍝 Main Course').length;
+            const appetizerCount = cart.filter(item => item.category === '🥗 Appetizers').length;
+            const dessertCount = cart.filter(item => item.category === '🍰 Desserts').length;
+
+            if (menuItem.classList.contains('selected')) {
+                // Remove from cart
+                menuItem.classList.remove('selected');
+                button.textContent = 'Add to Order';
+                cart = cart.filter(item => item.name !== itemName);
+            } else {
+                // Add to cart
+                if (itemCategory === '🍝 Main Course' && mainCourseCount >= 1) {
+                    showModal('You can only order one main course.');
+                    return;
+                } else if (itemCategory === '🥗 Appetizers' && appetizerCount >= 2) {
+                    showModal('You can only order up to two appetizers.');
+                    return;
+                } else if (itemCategory === '🍰 Desserts' && dessertCount >= 1) {
+                    showModal('You can only order one dessert.');
+                    return;
+                }
+
+                menuItem.classList.add('selected');
+                button.textContent = 'Added ✓';
+                cart.push({ name: itemName, price: itemPrice, category: itemCategory });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Modal functions
+        function showModal(message) {
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+
+        // Load cart state on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.menu-item').forEach(item => {
+                const itemName = item.getAttribute('data-item');
+                if (cart.find(cartItem => cartItem.name === itemName)) {
+                    item.classList.add('selected');
+                    item.querySelector('.order-button').textContent = 'Added ✓';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
